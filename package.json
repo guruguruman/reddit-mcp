@@ -1,0 +1,29 @@
+{
+  "name": "reddit-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Thin CLI and MCP wrapper for the official Reddit Data API.",
+  "type": "module",
+  "bin": {
+    "reddit-mcp": "./src/cli.ts",
+    "reddit-mcp-mcp": "./src/mcp/stdio.ts"
+  },
+  "scripts": {
+    "cli": "bun run src/cli.ts",
+    "mcp:stdio": "bun run src/mcp/stdio.ts",
+    "mcp:http": "bun run src/mcp/http.ts",
+    "check": "tsc --noEmit",
+    "test": "bun test",
+    "inspect": "bunx @modelcontextprotocol/inspector bun run mcp:stdio"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "express": "^5.1.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/express": "^5.0.0",
+    "typescript": "^5.8.0"
+  }
+}
