@@ -1,0 +1,13 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+.product-build-stacks
+node_modules
+test
+Dockerfile*
+docker-compose*
+compose*.yml
+compose*.yaml
+README.md

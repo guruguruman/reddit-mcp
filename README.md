@@ -95,3 +95,26 @@ bun run test
 Mock tests cover OAuth token exchange, request construction, normalization,
 validation, and MCP server creation. Live smoke needs Reddit credentials and
 should stay small to respect rate limits.
+
+## Container runtime
+
+The HTTP server binds to loopback by default. A container bind to all interfaces
+requires an explicit `MCP_ALLOWED_HOSTS` boundary. Runtime probes are available
+at `GET /health/live` and `GET /health/ready`.
+
+The digest-pinned Dockerfile builds a `linux/amd64` production image and runs as
+a non-root user. Edo deployment is owned by `private-mcp-gateway-ops`; dormant
+services publish no host port and receive no production credential.
+
+Provider credentials may be supplied as an exact file path using `<NAME>_FILE`
+(for example, `REDDIT_CLIENT_SECRET_FILE=/run/secrets/REDDIT_CLIENT_SECRET`). Direct and
+file inputs are mutually exclusive, and empty credential files fail closed.
+
+Local container smoke:
+
+```bash
+docker buildx build --platform linux/amd64 --load -t reddit-mcp:local .
+docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=16m \\
+  -e MCP_ALLOWED_HOSTS=localhost,127.0.0.1 \\
+  -p 127.0.0.1:3000:3000 reddit-mcp:local
+```

@@ -1,3 +1,4 @@
+import { readCredential } from "./credentials.js";
 import {
   RedditInfoResponseSchema,
   RedditListingResponseSchema,
@@ -281,10 +282,10 @@ export function loadConfigFromEnv(): RedditClientConfig {
   return {
     apiBaseUrl: Bun.env.REDDIT_API_BASE_URL,
     tokenUrl: Bun.env.REDDIT_TOKEN_URL,
-    accessToken: Bun.env.REDDIT_ACCESS_TOKEN,
-    clientId: Bun.env.REDDIT_CLIENT_ID,
-    clientSecret: Bun.env.REDDIT_CLIENT_SECRET,
-    userAgent: Bun.env.REDDIT_USER_AGENT,
+    accessToken: readCredential("REDDIT_ACCESS_TOKEN"),
+    clientId: readCredential("REDDIT_CLIENT_ID"),
+    clientSecret: readCredential("REDDIT_CLIENT_SECRET"),
+    userAgent: readCredential("REDDIT_USER_AGENT"),
     requestTimeoutMs: parsePositiveInteger(Bun.env.REDDIT_REQUEST_TIMEOUT_MS, 15_000),
   };
 }
